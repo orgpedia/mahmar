@@ -2,7 +2,7 @@
  "dept": "mahmar",
  "grs": 640,
  "set_aside": 0,
- "date": "2026-11-25",
+ "date": "2026-12-02",
  "run": {
   "listed": 640,
   "to_read": 640,
@@ -40,7 +40,7 @@
   "words a page (median)": {
    "all": 208,
    "before 2010": null,
-   "2010-2019": 206,
+   "2010-2019": 205,
    "from 2020": 210
   },
   "under 30 words a page": {
@@ -62,16 +62,16 @@
    "from 2020": 0.0
   },
   "no order number": {
-   "all": 0.0,
+   "all": 0.2,
    "before 2010": null,
-   "2010-2019": 0.0,
+   "2010-2019": 0.3,
    "from 2020": 0.0
   },
   "no order kind": {
-   "all": 1.7,
+   "all": 1.6,
    "before 2010": null,
    "2010-2019": 2.9,
-   "from 2020": 0.3
+   "from 2020": 0.0
   },
   "no issue date": {
    "all": 3.3,
@@ -110,16 +110,16 @@
    "from 2020": 0.0
   },
   "a section found without its heading": {
-   "all": 27.7,
+   "all": 11.1,
    "before 2010": null,
-   "2010-2019": 32.5,
-   "from 2020": 22.0
+   "2010-2019": 13.3,
+   "from 2020": 8.5
   },
   "with tables": {
-   "all": 46.2,
+   "all": 45.8,
    "before 2010": null,
-   "2010-2019": 38.6,
-   "from 2020": 55.3
+   "2010-2019": 38.3,
+   "from 2020": 54.6
   },
   "a table cell spilling": {
    "all": 0.2,
@@ -134,21 +134,21 @@
    "from 2020": 0.0
   },
   "flagged: a sentence cut in two": {
-   "all": 23.9,
+   "all": 13.1,
    "before 2010": null,
-   "2010-2019": 29.6,
-   "from 2020": 17.3
+   "2010-2019": 13.9,
+   "from 2020": 12.2
   },
   "flagged: a table to check": {
-   "all": 5.3,
+   "all": 4.7,
    "before 2010": null,
-   "2010-2019": 5.2,
+   "2010-2019": 4.1,
    "from 2020": 5.4
   },
   "flagged: list lines read as one paragraph": {
-   "all": 8.8,
+   "all": 8.9,
    "before 2010": null,
-   "2010-2019": 12.2,
+   "2010-2019": 12.5,
    "from 2020": 4.7
   },
   "flagged: suspect characters": {
@@ -275,12 +275,12 @@
   },
   "no order number": {
    "all": [
-    0,
+    1,
     640
    ],
    "before 2010": null,
    "2010-2019": [
-    0,
+    1,
     345
    ],
    "from 2020": [
@@ -290,7 +290,7 @@
   },
   "no order kind": {
    "all": [
-    11,
+    10,
     640
    ],
    "before 2010": null,
@@ -299,7 +299,7 @@
     345
    ],
    "from 2020": [
-    1,
+    0,
     295
    ]
   },
@@ -395,31 +395,31 @@
   },
   "a section found without its heading": {
    "all": [
-    177,
+    71,
     640
    ],
    "before 2010": null,
    "2010-2019": [
-    112,
+    46,
     345
    ],
    "from 2020": [
-    65,
+    25,
     295
    ]
   },
   "with tables": {
    "all": [
-    296,
+    293,
     640
    ],
    "before 2010": null,
    "2010-2019": [
-    133,
+    132,
     345
    ],
    "from 2020": [
-    163,
+    161,
     295
    ]
   },
@@ -455,27 +455,27 @@
   },
   "flagged: a sentence cut in two": {
    "all": [
-    153,
+    84,
     640
    ],
    "before 2010": null,
    "2010-2019": [
-    102,
+    48,
     345
    ],
    "from 2020": [
-    51,
+    36,
     295
    ]
   },
   "flagged: a table to check": {
    "all": [
-    34,
+    30,
     640
    ],
    "before 2010": null,
    "2010-2019": [
-    18,
+    14,
     345
    ],
    "from 2020": [
@@ -485,12 +485,12 @@
   },
   "flagged: list lines read as one paragraph": {
    "all": [
-    56,
+    57,
     640
    ],
    "before 2010": null,
    "2010-2019": [
-    42,
+    43,
     345
    ],
    "from 2020": [
@@ -548,30 +548,23 @@
   "core:table_column_empty": {
    "step": "table_check",
    "severity": "info",
-   "issues": 21,
-   "share": 2.2,
-   "grs": 14
-  },
-  "core:section_inferred": {
-   "step": "role_check",
-   "severity": "info",
-   "issues": 187,
-   "share": 27.7,
-   "grs": 177
+   "issues": 47,
+   "share": 1.9,
+   "grs": 12
   },
   "core:block_unfinished": {
    "step": "block_check",
    "severity": "info",
-   "issues": 255,
-   "share": 23.9,
-   "grs": 153
+   "issues": 135,
+   "share": 13.1,
+   "grs": 84
   },
   "core:table_review": {
    "step": "block_check",
    "severity": "info",
-   "issues": 36,
-   "share": 5.3,
-   "grs": 34
+   "issues": 32,
+   "share": 4.7,
+   "grs": 30
   },
   "core:text_suspect": {
    "step": "text_check",
@@ -594,19 +587,33 @@
    "share": 3.4,
    "grs": 22
   },
+  "core:section_inferred": {
+   "step": "role_check",
+   "severity": "info",
+   "issues": 73,
+   "share": 11.1,
+   "grs": 71
+  },
   "core:role_missing": {
    "step": "role_check",
    "severity": "warning",
    "issues": 36,
-   "share": 5.0,
-   "grs": 32
+   "share": 4.8,
+   "grs": 31
+  },
+  "core:table_rows_missing": {
+   "step": "table_check",
+   "severity": "warning",
+   "issues": 21,
+   "share": 2.8,
+   "grs": 18
   },
   "core:lines_run_together": {
    "step": "block_check",
    "severity": "info",
-   "issues": 59,
-   "share": 8.8,
-   "grs": 56
+   "issues": 62,
+   "share": 8.9,
+   "grs": 57
   },
   "core:marker_sequence": {
    "step": "role_check",
@@ -625,9 +632,9 @@
   "core:running_header": {
    "step": "role_check",
    "severity": "warning",
-   "issues": 46,
-   "share": 2.8,
-   "grs": 18
+   "issues": 49,
+   "share": 3.3,
+   "grs": 21
   },
   "unipdf:no_converter": {
    "step": "text",
@@ -646,9 +653,9 @@
   "core:table_total": {
    "step": "table_check",
    "severity": "warning",
-   "issues": 11,
-   "share": 1.6,
-   "grs": 10
+   "issues": 4,
+   "share": 0.5,
+   "grs": 3
   },
   "core:text_unread": {
    "step": "text",
