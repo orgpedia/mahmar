@@ -17,8 +17,8 @@ Over 766 files (written by `docflow export`).
 | table_check | `core:cell_spill` | warning | 3 | 0.4% | 136 |
 | table_check | `core:table_rows_missing` | warning | 22 | 2.9% | 38 |
 | table_check | `core:table_total` | warning | 5 | 0.7% | 6 |
-| role_check | `core:section_inferred` | info | 82 | 10.7% | 84 |
-| role_check | `core:date_order` | warning | 72 | 9.4% | 72 |
+| role_check | `core:section_inferred` | info | 78 | 10.2% | 80 |
+| role_check | `core:date_order` | warning | 73 | 9.5% | 73 |
 | role_check | `core:running_header` | warning | 24 | 3.1% | 53 |
 | role_check | `core:role_missing` | warning | 38 | 5.0% | 41 |
 | role_check | `core:marker_sequence` | warning | 19 | 2.5% | 22 |
@@ -26,6 +26,9 @@ Over 766 files (written by `docflow export`).
 | role_check | `core:value_missing` | warning | 2 | 0.3% | 2 |
 | role_check | `core:section_missing` | warning | 1 | 0.1% | 1 |
 | block_check | `core:block_unfinished` | info | 100 | 13.1% | 342 |
-| block_check | `core:lines_run_together` | info | 65 | 8.5% | 71 |
+| block_check | `core:lines_run_together` | info | 60 | 7.8% | 66 |
 | block_check | `core:table_review` | info | 41 | 5.4% | 59 |
+| main_text | `core:split_disagrees` | info | 27 | 3.5% | 27 |
+| personal | `core:personal_review` | warning | 8 | 1.0% | 8 |
+| text_grade | `core:text_garbled` | warning | 3 | 0.4% | 13 |
 <!-- /issues -->
