@@ -230,9 +230,11 @@ estimates:
 flow/build_glossary_: flow/build_doc_
 flow/translate_: flow/build_glossary_
 
-# The night's run (orgpedia/doc mahgrs.md §W23.2; DATASET_FROM as for list_all). The GRs not done yet (no status record,
-# or not done or skipped), newest first, whole GRs while their pages by OCR (the crawler's pdfinfo's estimate) fit in
-# DAILY_OCR_PAGES; only their PDFs fetched (range requests, nothing from a drive) and imported, the full list put back.
+# The night's run (orgpedia/doc mahgrs.md §W23.2). From HuggingFace, the department's index and the crawler's records
+# (urlinfos, pdfinfos: what is new, and how many pages it has to read) and nothing else: its GovDoc files and paid
+# answers are this repo's own until the dataset is pushed nightly (§W23.8; then make pull_hf here instead). The GRs not
+# done yet (no status record, or not done or skipped), newest first, whole GRs while the new ones' pages by OCR (the
+# pdfinfo's estimate) fit in DAILY_OCR_PAGES; only their PDFs fetched (range requests) and imported, the full list put back.
 # build_doc_ sends no OCR batch costing more than DAILY_OCR_PAGES pages would (a guard against a mistake) and waits
 # DAILY_WAIT for its batches (a GR still waiting is taken up the next night); then its export, build_glossary_, the
 # titles its new GRs need asked (paid, by batch: about $$0.0002 a GR, refused over DAILY_TITLES_DOLLARS) and put in,
@@ -245,11 +247,12 @@ daily:
 	@test "$(kind)" != trial || { echo "daily: a trial is run by hand"; exit 1; }
 	@test ! -f import/src/pdfs.all.txt || mv import/src/pdfs.all.txt import/pdfs.txt  # a night stopped half way
 	@mkdir -p import/src
-	@$(MAKE) --no-print-directory QUIET=1 list_all
-	@$(run) mahdept list --todo --max-ocr-pages $(DAILY_OCR_PAGES) | tee import/src/daily.list.txt
+	@$(run) mahdept pull --index-only > /dev/null
+	@$(hf_get) --include "infos/$(dept)/urlinfos/*.jsonl" --include "infos/$(dept)/pdfinfos/*.jsonl" > /dev/null
+	@env -u DATASET_FROM $(run) mahdept list --todo --max-ocr-pages $(DAILY_OCR_PAGES) | tee import/src/daily.list.txt
 	@if test -s import/pdfs.txt; then \
 	  trap 'mv import/src/pdfs.all.txt import/pdfs.txt' EXIT; \
-	  $(MAKE) --no-print-directory pull_hf PDFS_FROM= > import/src/daily.pull.log && \
+	  $(run) mahdept pull > import/src/daily.pull.log && \
 	  $(MAKE) --no-print-directory import > import/src/daily.import.log; \
 	else mv import/src/pdfs.all.txt import/pdfs.txt; fi
 	@if grep -q '^0 of ' import/src/daily.list.txt; then echo "daily: nothing to read"; exit 0; fi; \
