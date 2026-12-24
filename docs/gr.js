@@ -21,7 +21,7 @@ const links=v=>{for(const a of document.querySelectorAll('main a[href]'))
 if((a.hostname===location.hostname||a.hostname.endsWith('.orgpedia.in'))&&/^\/[^/]+\.html$/.test(a.pathname))a.href=ask(a.href,v);
 // the search site has an English side of its own
 for(const a of document.querySelectorAll('a[href^="https://mahsearch.orgpedia.in/"]'))a.href=a.href.replace(/\/(?:mr|en)\//,v==='en'?'/en/':'/mr/');
-const home=document.querySelector('#bc a');if(home)home.textContent=v==='en'?'mahsearch':'महशोध'};
+const home=document.querySelector('#bc a');if(home)home.textContent=v==='en'?'mahsearch':'महाशोध'};
 const sel=document.createElement('select');sel.id='tr';sel.className='notranslate';sel.translate=false;
 sel.title='Google Translate';sel.setAttribute('aria-label','भाषा · Language (Google Translate)');
 for(const[v,t]of[['mr','मराठी'],['hi','हिंदी'],['en','English']])sel.add(new Option(t,v,v==='mr',v===was));
